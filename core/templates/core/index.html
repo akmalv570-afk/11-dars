@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url "search" %}"><p>Qidirish</p></a>
+    <a href="{% url "create" %}"><p>Qo'shish</p></a>
+    {% for xodim in xodimlar %}
+    <h2>Barcha hodimlar</h2>
+    <a href="{% url 'xodim' xodim.id %}"><p>Xodim:{{xodim.id}}-{{xodim.name}}</p></a>
+    <p>Yoshi:{{xodim.age}}</p>
+    <p>Lavozimi:{{xodim.position}} at {{xodim.department}} </p>
+    <p>Maoshi:{{xodim.salary}}</p>
+    <p>Shaxri:{{xodim.city}}</p>
+
+    <p>Kelgan sanasi:{{xodim.join_date}}</p>
+
+        <form method="get" action="{% url 'delete' xodim.id %}">
+            <button type="submit">O‘chirish</button>
+        </form>
+    
+
+    {%empty%}
+    <h3>Hozircha hodimlar yoq!</h3>
+    {% endfor %}
+
+</body>
+</html>

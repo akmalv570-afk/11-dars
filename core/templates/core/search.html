@@ -1,0 +1,51 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <a href="{% url 'index' %}"><p>Ortga</p></a>
+
+        <form action="{% url 'search' %}" >
+            <p>
+                <label for="position">Position</label>
+                <input type="text" values = '{{params.pos}}' name='position',id='position'>
+            </p>
+
+            <p>
+                <label for="max">Max</label>
+                <input type="number" values = '{{params.max}}' name='max',id='max'>
+            </p>
+            
+            <p>
+                <label for="min">Min</label>
+                <input type="number" values = '{{params.min}}' name='min',id='min'>
+            </p>
+            
+            <p>
+                <label for="city">City</label>
+                <input type="text" values = '{{params.city}}' name='city',id='city'>
+            </p>
+
+            <button type='submit'>Qidirish</button>
+            {% for xodim in xodimlar %}
+                <h2>Barcha hodimlar</h2>
+                <p>Xodim:{{xodim.id}}-{{xodim.name}}</p>
+                <p>Yoshi:{{xodim.age}}</p>
+                <p>Lavozimi:{{xodim.position}} at {{xodim.department}} </p>
+                <p>Maoshi:{{xodim.salary}}</p>
+                <p>Shaxri:{{xodim.city}}</p>
+
+                <p>Kelgan sanasi:{{xodim.join_date}}</p>
+                
+
+            {%empty%}
+                <h3>Hozircha hodimlar yoq!</h3>
+            {% endfor %}
+    
+        </form>
+
+    </body>
+    </html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form  method = 'post'>
+        {% csrf_token %}
+        <h1>{{xodim.name}}</h1>
+            <p>id:{{xodim.id}}-{{xodim.name}}</p>
+            <p>Yoshi:{{xodim.age}}</p>
+            <p>Lavozimi:{{xodim.position}} at {{xodim.department}} </p>
+            <p>Maoshi:{{xodim.salary}}</p>
+            <p>Shaxri:{{xodim.city}}</p>   
+            <br> 
+        <h1>Rastanam pchirmoqchimisiz?</h1>
+        <button type='submit'>Ha</button>
+        <a href="{% url 'index' %}">Bekor qilish</a>
+    </form>
+</body>
+</html>
